@@ -186,11 +186,11 @@ pub(crate) fn watch_dir(
                 notify::Config::default().with_poll_interval(Duration::from_secs(2));
             let mut watcher: Debouncer<RecommendedWatcher, _> =
                 notify_debouncer_full::new_debouncer_opt(
-                    Duration::from_secs(2),
-                    None,
+                    notify_debouncer_full::Config::default()
+                        .with_timeout(Duration::from_secs(2))
+                        .with_notify_config(notify_config),
                     watcher_tx,
                     notify_debouncer_full::RecommendedCache::new(),
-                    notify_config,
                 )
                 .expect("Failed to create file watcher");
             // The artifact directory and each of cork's namespaces under it,
